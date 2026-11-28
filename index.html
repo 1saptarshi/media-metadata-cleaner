@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Remove embedded metadata from images and videos locally in your browser." />
+  <title>CleanMeta — Media Metadata Remover</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="CleanMeta home"><span class="brand-mark">C</span> CleanMeta</a>
+      <span class="privacy-pill"><span class="dot"></span> Private, local processing</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">MEDIA PRIVACY TOOL</p>
+      <h1>Remove hidden data.<br /><span>Share with confidence.</span></h1>
+      <p class="hero-copy">Clean metadata from images and videos directly in your browser. Your files stay on your device — nothing is uploaded.</p>
+    </section>
+
+    <section class="workspace" aria-label="Media cleaner">
+      <div class="tabs" role="tablist" aria-label="Media type">
+        <button class="tab active" id="imageTab" role="tab" aria-selected="true" data-mode="image">▧ Images</button>
+        <button class="tab" id="videoTab" role="tab" aria-selected="false" data-mode="video">▶ Videos</button>
+        <button class="tab" id="textTab" role="tab" aria-selected="false" data-mode="text">≡ Text</button>
+      </div>
+
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose or drop media files">
+        <input id="fileInput" type="file" hidden />
+        <div class="upload-icon">↑</div>
+        <h2 id="dropTitle">Drop images here</h2>
+        <p id="dropSubtitle">or click to browse your device</p>
+        <button class="browse-btn" id="browseBtn" type="button">Choose files</button>
+        <small id="formatHint">JPG, JPEG, PNG, WebP, BMP</small>
+      </div>
+
+      <section class="text-panel hidden" id="textPanel" aria-label="Text metadata cleaner">
+        <div class="text-panel-head">
+          <div><h2>Clean text metadata</h2><p>Paste text or upload a TXT / HTML file. Maximum 10,000 words per session.</p></div>
+          <label class="upload-text-btn" for="textFileInput">Upload .txt / .html</label>
+          <input id="textFileInput" type="file" accept=".txt,.html,.htm,text/plain,text/html" hidden />
+        </div>
+        <textarea id="textInput" maxlength="200000" placeholder="Paste up to 10,000 words here…"></textarea>
+        <div class="text-meta-row">
+          <span id="wordCount">0 / 10,000 words</span>
+          <span id="charCount">0 characters</span>
+        </div>
+        <div class="text-actions">
+          <button class="clean-btn" id="cleanTextBtn" type="button">Clean text metadata</button>
+          <button class="secondary-btn" id="clearTextBtn" type="button">Clear</button>
+        </div>
+        <p class="status" id="textStatus" aria-live="polite">Removes document metadata in HTML, invisible Unicode controls, zero-width characters and hidden markup.</p>
+        <div class="text-output-wrap hidden" id="textOutputWrap">
+          <div class="output-head"><strong>Cleaned text</strong><span id="outputWordCount"></span></div>
+          <textarea id="textOutput" readonly aria-label="Cleaned text output"></textarea>
+          <div class="text-actions">
+            <button class="secondary-btn" id="copyTextBtn" type="button">Copy cleaned text</button>
+            <button class="download-btn" id="downloadTextBtn" type="button">Download .txt</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="file-panel hidden" id="filePanel">
+        <div class="file-heading">
+          <div><h3>Selected file</h3><p id="fileDetails">—</p></div>
+          <button class="text-btn" id="removeFileBtn" type="button">Remove</button>
+        </div>
+        <div class="preview-wrap" id="previewWrap"></div>
+        <div class="progress hidden" id="progress"><span id="progressBar"></span></div>
+        <p class="status" id="status" aria-live="polite"></p>
+        <div class="actions">
+          <button class="clean-btn" id="cleanBtn" type="button">Remove metadata</button>
+          <a class="download-btn disabled" id="downloadBtn" download>Download cleaned file</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <article><span class="info-icon">⌁</span><h3>On-device processing</h3><p>Files are processed locally in your browser. No server upload is involved.</p></article>
+      <article><span class="info-icon">◈</span><h3>Fresh output</h3><p>Images are re-encoded. Videos are re-recorded into a clean WebM file.</p></article>
+      <article><span class="info-icon">ⓘ</span><h3>Know the limits</h3><p>Re-encoding can change quality, format, animation, or some media features.</p></article>
+    </section>
+    <footer>CleanMeta · A browser-based privacy utility</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
