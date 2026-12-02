@@ -1,37 +1,30 @@
-# CleanMeta — Media Metadata Remover
+# CleanMeta — Media & Text Metadata Cleaner
 
-A client-side HTML, CSS and JavaScript project that re-encodes images and videos to avoid carrying their original embedded metadata into the output.
+A browser-based HTML, CSS and JavaScript utility for re-encoding images and videos and removing hidden Unicode formatting characters from text.
 
 ## Run locally
-1. Extract the ZIP file.
+1. Extract the ZIP.
 2. Open `index.html` in a modern browser.
-3. Choose **Images** or **Videos**, select a file, then click **Remove metadata**.
-4. Download the cleaned output.
+3. Choose Images, Videos or Text.
+4. Process the selected media or paste text and clean it.
+5. Download the generated output.
 
-No backend or build tools are required. Files are processed in the browser and are not uploaded.
+No backend or build tools are required. Files and text are processed locally in your browser.
 
-## Supported processing
-- Images: JPG/JPEG, PNG, WebP and BMP. The image is drawn to a canvas and exported again. EXIF, GPS and camera metadata are not copied to the new file.
-- Videos: browser-supported video input is played, its frames are captured and re-encoded using `MediaRecorder` into WebM. Audio is included when the browser allows audio-track capture.
+## Features
+- Images: JPG/JPEG, PNG, WebP and BMP are re-encoded through Canvas.
+- Videos: supported video inputs are re-recorded as WebM using MediaRecorder.
+- Text: removes selected invisible Unicode characters, bidi controls, BOM, non-printing control characters and trailing line whitespace; supports up to 10,000 words.
+- Download: output is provided as a new file; originals are not modified.
 
 ## Important limitations
-- Video support depends on browser codecs and source format. Output is WebM, not the original MP4/MOV container.
-- Video re-encoding may reduce quality, change frame rate, omit subtitles/chapters/attachments, or fail to preserve audio on some browsers. Review the result before deleting the original.
-- Image re-encoding may change compression and color characteristics. Animated GIFs are not supported; canvas export would not preserve the animation.
-- This tool removes metadata from the newly generated output; it does not modify the original file.
-- For highly sensitive material, use a dedicated metadata inspection tool to verify the output before publishing.
+- Video output is WebM, not the original MP4/MOV container. Browser codec support varies; current Chrome or Edge is recommended. Keep the tab active while processing.
+- Video re-encoding may change quality or frame rate and may not preserve audio in every browser. Review the output before deleting the original.
+- Image re-encoding may change compression and color characteristics. Animated GIF is not supported.
+- Plain-text files do not have a standard EXIF-style metadata format for author, GPS or camera data. The Text tool cleans invisible characters and formatting controls, not document properties in Word/PDF files.
+- Re-encoding does not guarantee removal of every possible application-specific metadata field. Verify sensitive files with a dedicated metadata inspection tool when needed.
 
 ## Project files
-- `index.html` — app structure
-- `style.css` — responsive interface
-- `script.js` — file handling, image re-encoding and video recording
-
-
-## Text metadata cleaning (10,000 words)
-The Text tab accepts pasted text or UTF-8 `.txt`, `.html`, and `.htm` files, with a maximum of 10,000 whitespace-separated words per session. It can:
-- Strip HTML document metadata and non-content elements (such as `head`, `meta`, `title`, scripts and styles) and extract readable body text.
-- Remove invisible Unicode formatting/control characters, including common zero-width and bidirectional control characters.
-- Normalize line endings and excess whitespace.
-- Copy the result or download it as `cleaned-text.txt`.
-
-This is a privacy/cleanup utility, not a forensic metadata sanitizer for every document format. It does not parse DOCX/PDF metadata, and removing hidden characters or HTML markup may affect text that intentionally uses those characters or formatting. Always review the cleaned result.
+- `index.html` — interface
+- `style.css` — responsive styling
+- `script.js` — image, video and text cleaning logic
